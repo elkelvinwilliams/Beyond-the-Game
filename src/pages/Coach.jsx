@@ -33,7 +33,7 @@ export default function Coach({ onNavigate }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.75, ease: EASE }}
-              className="relative rounded-[6px] overflow-hidden bg-[#F2F2F2] border border-[#D9D9D9] aspect-[3/4] w-full"
+              className="relative rounded-[6px] overflow-hidden bg-[#F2F2F2] border border-[#D9D9D9] aspect-[746/1573] w-full"
             >
               <motion.div style={reduceMotion ? undefined : { y: parallaxY }} className="w-full h-[108%] -mt-[4%]">
                 <SafeImage
