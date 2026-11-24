@@ -27,7 +27,7 @@ export default function Coach({ onNavigate }) {
 
       <section className="bg-[#FFFFFF] py-20 md:py-28 px-6">
         <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          <div ref={portraitRef} className="lg:col-span-5 flex flex-col">
+          <div ref={portraitRef} className="lg:col-span-5 flex flex-col w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[360px]">
             <motion.div
               initial={{ opacity: 0, y: reduceMotion ? 0 : 20 }}
               whileInView={{ opacity: 1, y: 0 }}
