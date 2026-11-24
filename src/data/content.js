@@ -1,7 +1,7 @@
 import heroTunnelSrc from '../assets/images/hero_stadium_tunnel_1795552695613.jpg';
 import bootsOnGrassSrc from '../assets/images/boots_on_grass_1795552696085.jpg';
 import deskNotebookSrc from '../assets/images/desk_notebook_coffee_1795552696654.jpg';
-import coachPortraitSrc from '../assets/images/coach_portrait_1795552696997.jpg';
+import coachPortraitSrc from '../assets/images/coach_portrait_benjamin.jpg';
 import pitchEveningSrc from '../assets/images/pitch_evening_calm_1795552697581.jpg';
 
 export const images = {
@@ -19,7 +19,7 @@ export const images = {
   },
   coachPortrait: {
     src: coachPortraitSrc,
-    alt: 'Portrait placeholder for coach Benjamin Ocansey Ofosu in a calm sunlit study',
+    alt: 'Benjamin Ocansey Ofosu, founder and coach of Beyond the Game, seated in a navy pinstripe suit',
   },
   pitchEvening: {
     src: pitchEveningSrc,
