@@ -26,21 +26,21 @@ export default function Coach({ onNavigate }) {
       <PageHero boldLine="Meet your coach:" italicLine="Benjamin Ocansey Ofosu" />
 
       <section className="bg-[#FFFFFF] py-20 md:py-28 px-6">
-        <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          <div ref={portraitRef} className="lg:col-span-5 flex flex-col w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[360px]">
+        <div className="mx-auto max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
+          <div ref={portraitRef} className="lg:col-span-4 flex flex-col">
             <motion.div
               initial={{ opacity: 0, y: reduceMotion ? 0 : 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.75, ease: EASE }}
-              className="relative rounded-[6px] overflow-hidden bg-[#F2F2F2] border border-[#D9D9D9] aspect-[746/1573] w-full"
+              className="relative rounded-[6px] overflow-hidden bg-[#F2F2F2] border border-[#D9D9D9] w-full aspect-[3/4] lg:aspect-auto lg:flex-1 lg:min-h-[560px]"
             >
               <motion.div style={reduceMotion ? undefined : { y: parallaxY }} className="w-full h-[108%] -mt-[4%]">
                 <SafeImage
                   src={images.coachPortrait.src}
                   alt={images.coachPortrait.alt}
                   fallbackLabel="Benjamin Ocansey Ofosu"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-top"
                 />
               </motion.div>
               {!reduceMotion && (
@@ -64,7 +64,7 @@ export default function Coach({ onNavigate }) {
             </Reveal>
           </div>
 
-          <div className="lg:col-span-6 lg:col-start-7 lg:pt-6 flex flex-col justify-center space-y-8">
+          <div className="lg:col-span-7 lg:col-start-6 flex flex-col justify-center space-y-8">
             <Rule className="w-12" />
             <div className="space-y-6 text-base sm:text-[17px] text-[#0A0A0A]/85 leading-[1.8] max-w-[62ch]">
               {paragraphs.map((text, index) => (
