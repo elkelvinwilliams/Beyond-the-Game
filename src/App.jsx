@@ -60,9 +60,17 @@ const pageToPath = {
 // Only this in-page anchor is deep-linkable (home → programme "What's included").
 const SCROLL_TARGETS = ['whats-included'];
 
+// Hash routing keeps every page under one URL path, for hosts that serve a
+// single static page (preview builds). Enable with VITE_HASH_ROUTING=1.
+const HASH_ROUTING = import.meta.env.VITE_HASH_ROUTING === '1';
+
+const pageToHash = Object.fromEntries(Object.entries(hashToPage).map(([hash, page]) => [page, hash]));
+
 function pageFromLocation() {
-  const path = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
-  if (pathToPage[path]) return pathToPage[path];
+  if (!HASH_ROUTING) {
+    const path = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+    if (pathToPage[path]) return pathToPage[path];
+  }
   return hashToPage[window.location.hash.toLowerCase()] ?? 'home';
 }
 
@@ -103,10 +111,15 @@ function Site() {
   const navigate = useCallback(
     (nextPage, anchor) => {
       setPage(nextPage);
-      const path = pageToPath[nextPage];
-      const url = anchor ? `${path}#${anchor}` : path;
-      if (window.location.pathname !== path || window.location.hash !== (anchor ? `#${anchor}` : '')) {
-        window.history.pushState(null, '', url);
+      if (HASH_ROUTING) {
+        const hash = pageToHash[nextPage];
+        if (window.location.hash !== hash) window.history.pushState(null, '', hash);
+      } else {
+        const path = pageToPath[nextPage];
+        const url = anchor ? `${path}#${anchor}` : path;
+        if (window.location.pathname !== path || window.location.hash !== (anchor ? `#${anchor}` : '')) {
+          window.history.pushState(null, '', url);
+        }
       }
       if (anchor) {
         setPendingScroll(anchor);
