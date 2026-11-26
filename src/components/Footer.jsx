@@ -23,7 +23,7 @@ export default function Footer({ onNavigate, onOpenCookiePreferences }) {
               aria-label="Beyond the Game, home"
               className="block hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] rounded-[2px]"
             >
-              <img src={logo.src} alt={logo.alt} className="h-28 w-auto" />
+              <img src={logo.light} alt={logo.alt} className="h-24 w-auto" />
             </button>
             <Rule tone="light" className="w-10" />
             <p className="text-sm leading-relaxed text-[#FFFFFF]/75 max-w-sm font-light">
