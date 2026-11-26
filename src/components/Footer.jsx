@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { EASE } from '../motion';
-import { navItems, contact } from '../data/content';
+import { navItems, contact, logo } from '../data/content';
 import Rule from './Rule';
 
 export default function Footer({ onNavigate, onOpenCookiePreferences }) {
@@ -20,9 +20,10 @@ export default function Footer({ onNavigate, onOpenCookiePreferences }) {
             <button
               type="button"
               onClick={() => onNavigate('home')}
-              className="font-serif text-sm font-medium tracking-[0.14em] text-[#FFFFFF] hover:text-[#8A8A8A] transition-colors text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] rounded-[2px]"
+              aria-label="Beyond the Game, home"
+              className="block hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF] rounded-[2px]"
             >
-              BEYOND THE GAME
+              <img src={logo.src} alt={logo.alt} className="h-28 w-auto" />
             </button>
             <Rule tone="light" className="w-10" />
             <p className="text-sm leading-relaxed text-[#FFFFFF]/75 max-w-sm font-light">
