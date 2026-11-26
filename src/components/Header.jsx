@@ -28,7 +28,7 @@ export default function Header({ currentPage, onNavigate }) {
             aria-label="Beyond the Game, home"
             className="flex items-center shrink-0 hover:opacity-80 transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] rounded-[4px] px-1 py-0.5"
           >
-            <img src={logo.src} alt={logo.alt} className="h-14 sm:h-16 w-auto" />
+            <img src={logo.dark} alt={logo.alt} className="h-12 sm:h-14 w-auto" />
           </button>
 
           <nav
