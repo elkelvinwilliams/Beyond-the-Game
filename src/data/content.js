@@ -28,7 +28,7 @@ export const images = {
   },
   coachPortrait: {
     src: coachPortraitSrc,
-    alt: 'Benjamin Ocansey Ofosu, founder and coach of Beyond the Game, seated in a navy pinstripe suit',
+    alt: 'Benjamin Ocansey Ofosu, founder and coach of Beyond the Game, in a pale pink jacket and white shirt',
   },
   pitchEvening: {
     src: pitchEveningSrc,
