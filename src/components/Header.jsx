@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import { EASE } from '../motion';
-import { navItems } from '../data/content';
+import { navItems, logo } from '../data/content';
 
 export default function Header({ currentPage, onNavigate }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -21,13 +21,14 @@ export default function Header({ currentPage, onNavigate }) {
       className="fixed top-3 sm:top-5 inset-x-0 z-50 px-4 sm:px-6 pointer-events-none"
     >
       <div className="mx-auto max-w-6xl pointer-events-auto">
-        <div className="flex items-center justify-between gap-2 sm:gap-4 lg:gap-8 rounded-[6px] px-3.5 sm:px-6 py-2.5 bg-[#FFFFFF] border border-[#D9D9D9] text-[#0A0A0A]">
+        <div className="flex items-center justify-between gap-2 sm:gap-4 lg:gap-8 rounded-[6px] px-3.5 sm:px-6 py-1.5 bg-[#FFFFFF] border border-[#D9D9D9] text-[#0A0A0A]">
           <button
             type="button"
             onClick={() => go('home')}
-            className="text-left font-serif text-xs sm:text-sm font-medium tracking-[0.12em] text-[#0A0A0A] hover:opacity-70 transition-opacity duration-200 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] rounded-[4px] px-1.5 sm:px-2 py-1"
+            aria-label="Beyond the Game, home"
+            className="flex items-center shrink-0 hover:opacity-80 transition-opacity duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A] rounded-[4px] px-1 py-0.5"
           >
-            BEYOND THE GAME
+            <img src={logo.src} alt={logo.alt} className="h-14 sm:h-16 w-auto" />
           </button>
 
           <nav

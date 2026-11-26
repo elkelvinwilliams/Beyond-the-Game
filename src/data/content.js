@@ -3,6 +3,12 @@ import bootsOnGrassSrc from '../assets/images/boots_on_grass_1795552696085.jpg';
 import deskNotebookSrc from '../assets/images/desk_notebook_coffee_1795552696654.jpg';
 import coachPortraitSrc from '../assets/images/coach_portrait_benjamin.jpg';
 import pitchEveningSrc from '../assets/images/pitch_evening_calm_1795552697581.jpg';
+import logoSrc from '../assets/images/logo.png';
+
+export const logo = {
+  src: logoSrc,
+  alt: 'Beyond the Game Life Coaching. Mindset, purpose, performance, life beyond sport.',
+};
 
 export const images = {
   heroTunnel: {
