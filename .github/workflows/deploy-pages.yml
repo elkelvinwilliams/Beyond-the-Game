@@ -24,13 +24,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Build for GitHub Pages
-        # Pages serves the site under /<repo>/ as a single page, so the build
-        # uses that base path and hash routing between pages.
-        run: npx vite build --base=/Beyond-the-Game/
-        env:
-          VITE_HASH_ROUTING: "1"
-      - name: Serve index.html for unknown paths
+      - name: Build
+        # The site is served from the root of its custom domain, so it uses
+        # normal page addresses such as /meet-your-coach.
+        run: npm run build
+      - name: Serve index.html for page addresses GitHub does not know
         run: cp dist/index.html dist/404.html
       - uses: actions/configure-pages@v5
         with:

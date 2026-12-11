@@ -54,6 +54,17 @@ src/
   assets/images/      Photography
 ```
 
+## Hosting
+
+The site is published to GitHub Pages by `.github/workflows/deploy-pages.yml` on
+every push to `main`, at the custom domain **beyondthegame.london**. DNS is
+managed at Namecheap: four A records for `@` pointing at GitHub Pages and a
+`www` CNAME to `elkelvinwilliams.github.io`. The domain itself is set under
+Settings, then Pages, in the GitHub repository.
+
+For a preview on a host that serves a single static page, build with
+`VITE_HASH_ROUTING=1` to route between pages with `#` addresses.
+
 ## Notes
 
 - The enquiry form on `/begin` has no backend wired up yet. Submitting shows a

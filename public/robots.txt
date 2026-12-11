@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /thank-you
 
-Sitemap: https://beyondthegame.co.uk/sitemap.xml
+Sitemap: https://beyondthegame.london/sitemap.xml
