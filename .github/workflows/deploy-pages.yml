@@ -28,8 +28,16 @@ jobs:
         # The site is served from the root of its custom domain, so it uses
         # normal page addresses such as /meet-your-coach.
         run: npm run build
-      - name: Serve index.html for page addresses GitHub does not know
-        run: cp dist/index.html dist/404.html
+      - name: Give every page address its own entry point
+        # GitHub Pages only serves real files with a normal status. Copying the
+        # app shell into a folder per page means /meet-your-coach and the rest
+        # load as ordinary pages, which search engines require.
+        run: |
+          for page in meet-your-coach the-programme your-privacy what-to-expect faqs begin for-agents-and-clubs privacy-policy thank-you; do
+            mkdir -p "dist/$page"
+            cp dist/index.html "dist/$page/index.html"
+          done
+          cp dist/index.html dist/404.html
       - uses: actions/configure-pages@v5
         with:
           enablement: true
